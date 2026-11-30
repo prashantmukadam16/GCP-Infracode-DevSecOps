@@ -12,6 +12,11 @@ resource "google_compute_subnetwork" "web" {
   network                  = google_compute_network.vpc.id
   ip_cidr_range             = "10.10.1.0/24"
   private_ip_google_access = true
+log_config {
+    aggregation_interval = "INTERVAL_5_SEC"
+    flow_sampling        = 0.5
+    metadata             = "INCLUDE_ALL_METADATA"
+  }
 }
 
 resource "google_compute_subnetwork" "app" {
@@ -21,6 +26,11 @@ resource "google_compute_subnetwork" "app" {
   network                  = google_compute_network.vpc.id
   ip_cidr_range             = "10.10.2.0/24"
   private_ip_google_access = true
+log_config {
+    aggregation_interval = "INTERVAL_5_SEC"
+    flow_sampling        = 0.5
+    metadata             = "INCLUDE_ALL_METADATA"
+  }  
 }
 
 resource "google_compute_global_address" "private_range" {
