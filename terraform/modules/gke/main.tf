@@ -6,12 +6,12 @@ resource "google_compute_subnetwork" "gke" {
   ip_cidr_range            = var.subnet_cidr
   private_ip_google_access = true
 
-  secondary_ip_range {
+secondary_ip_range {
     range_name    = "gke-pods-${var.environment}"
     ip_cidr_range = var.pods_cidr
   }
 
-  secondary_ip_range {
+secondary_ip_range {
     range_name    = "gke-services-${var.environment}"
     ip_cidr_range = var.services_cidr
   }
@@ -49,6 +49,6 @@ resource "google_container_cluster" "gke" {
   cidr_blocks {
     cidr_block   = var.master_authorized_cidr
     display_name = "Jenkins-Server"
-  }
-}
+    }
+  } 
 }
