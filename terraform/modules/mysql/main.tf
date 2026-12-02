@@ -42,9 +42,3 @@ resource "google_sql_database_instance" "mysql" {
   }
 }
 
-resource "google_sql_database" "app" {
-  project  = var.project_id
-  name     = "application"
-  instance = google_sql_database_instance.mysql.name
-}
-
