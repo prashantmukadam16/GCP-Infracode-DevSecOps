@@ -2,7 +2,7 @@ resource "google_sql_database_instance" "mysql" {
   project             = var.project_id
   name                = "mysql-${var.environment}"
   region              = var.region
-  database_version    = "MYSQL_9_7"
+  database_version    = "MYSQL_8_4"
   deletion_protection = var.deletion_protection
 
   settings {
