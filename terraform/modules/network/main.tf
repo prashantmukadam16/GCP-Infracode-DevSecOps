@@ -67,3 +67,24 @@ resource "google_compute_firewall" "allow_app_http" {
   source_ranges = ["10.10.2.0/24"]
   target_tags   = ["app-server"]
 }
+
+resource "google_compute_router" "nat_router" {
+  project = var.project_id
+  name    = "router-${var.environment}"
+  region  = var.region
+  network = google_compute_network.vpc.id
+}
+
+resource "google_compute_router_nat" "nat" {
+  project                            = var.project_id
+  name                               = "nat-${var.environment}"
+  router                             = google_compute_router.nat_router.name
+  region                             = var.region
+  nat_ip_allocate_option             = "AUTO_ONLY"
+  source_subnetwork_ip_ranges_to_nat = "LIST_OF_SUBNETWORKS"
+
+  subnetwork {
+    name                    = google_compute_subnetwork.app.id
+    source_ip_ranges_to_nat = ["ALL_IP_RANGES"]
+  }
+}
