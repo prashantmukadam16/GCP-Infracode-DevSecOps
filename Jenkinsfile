@@ -15,7 +15,7 @@ pipeline {
         GKE_CLUSTER = 'gke-uat'
 
         SCANNER_HOME = tool 'sonar-scanner'
-        MASTER_AUTHORIZED_CIDR = '136.112.105.45/32'
+        MASTER_AUTHORIZED_CIDR = '10.10.1.0/24'
     }
 
     stages {

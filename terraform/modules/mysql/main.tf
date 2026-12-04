@@ -7,6 +7,7 @@ resource "google_sql_database_instance" "mysql" {
 
   settings {
     tier              = var.mysql_tier
+    edition           = "ENTERPRISE"
     availability_type = "REGIONAL"
     disk_type         = "PD_SSD"
     disk_size         = 20
