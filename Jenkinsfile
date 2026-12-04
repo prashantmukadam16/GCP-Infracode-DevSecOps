@@ -257,11 +257,12 @@ pipeline {
         stage('GKE Authentication') {
             steps {
                 sh '''
-                    gcloud container clusters get-credentials \
-                      "$GKE_CLUSTER" \
-                      --region "$REGION" \
-                      --project "$PROJECT_ID"
+                    gcloud container clusters get-credentials gke-uat \
+                        --region us-central1 \
+                        --project project-88c619e6-27a3-4887-94b \
+                        --dns-endpoint
 
+                    kubectl cluster-info
                     kubectl get nodes
                 '''
             }
