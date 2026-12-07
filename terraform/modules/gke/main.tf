@@ -33,6 +33,20 @@ resource "google_container_cluster" "gke" {
   subnetwork       = google_compute_subnetwork.gke.id
   networking_mode  = "VPC_NATIVE"
 
+  # Cluster resource labels
+  resource_labels = {
+    application = "gcp-ai-3tier"
+    environment = var.environment
+    managed_by  = "terraform"
+  }
+
+  # Disable client certificate authentication
+  master_auth {
+    client_certificate_config {
+      issue_client_certificate = false
+    }
+  }
+
   private_cluster_config {
     enable_private_nodes    = true
     enable_private_endpoint = true
