@@ -1,3 +1,4 @@
+#checkov:skip=CKV_GCP_6:MySQL ssl_mode ENCRYPTED_ONLY enforces TLS encryption; Checkov v3.4.11 does not recognise this valid MySQL mode.
 resource "google_sql_database_instance" "mysql" {
   project             = var.project_id
   name                = "mysql-${var.environment}"
