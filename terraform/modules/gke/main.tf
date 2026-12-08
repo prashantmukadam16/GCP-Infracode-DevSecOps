@@ -24,6 +24,11 @@ resource "google_compute_subnetwork" "gke" {
   }
 }
 
+#checkov:skip=CKV_GCP_12:Autopilot uses GKE Dataplane V2 with managed Kubernetes network policy.
+#checkov:skip=CKV_GCP_61:Autopilot enables intranode visibility by default; VPC Flow Logs are enabled on the GKE subnet.
+#checkov:skip=CKV_GCP_69:Autopilot enables the GKE Metadata Server by default; Workload Identity is configured.
+#checkov:skip=CKV_GCP_65:No Google Workspace or Cloud Identity security group is currently available. GKE access is managed through approved individual IAM identities as a documented interim control.
+#checkov:skip=CKV_GCP_66:Binary Authorization enforcement is intentionally deferred until image signing, trusted attestations and admission policies are implemented and tested. Current policy remains ALWAYS_ALLOW.
 resource "google_container_cluster" "gke" {
   project          = var.project_id
   name             = "gke-${var.environment}"
